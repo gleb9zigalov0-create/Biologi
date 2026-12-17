@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Проект по биологии: Строение и разнообразие листьев</title>
+<style>
+:root{--ac:#4ade80;--br:#bbf7d0;--tx:#f8fafc;--mu:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0;outline:0!important;-webkit-tap-highlight-color:transparent!important;user-select:none}
+html,body{width:100%;height:100%;overflow:hidden;background:#020805;color:var(--tx);font-family:'Segoe UI',system-ui,Roboto,Arial,sans-serif}
+.bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#0d3320 0%,#04120a 55%,#010503 100%)}
+.aur{position:absolute;width:140vw;height:90vh;top:-30vh;left:-20vw;background:conic-gradient(from 120deg at 50% 50%,rgba(34,197,94,.24),rgba(16,185,129,.05),rgba(132,204,22,.2),rgba(6,182,212,.12),rgba(34,197,94,.24));filter:blur(85px);animation:sp 26s linear infinite;opacity:.75}
+@keyframes sp{50%{transform:rotate(180deg) scale(1.1)}100%{transform:rotate(360deg) scale(1)}}
+.grd{position:absolute;inset:0;background-image:linear-gradient(rgba(74,222,128,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(74,222,128,.04) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(circle at 50% 50%,black 35%,transparent 85%)}
+#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:1}
+#sc{position:fixed;top:50%;left:50%;width:1600px;height:900px;transform-origin:center center;z-index:5}
+.st{position:relative;width:1600px;height:850px;perspective:2200px}
+.sl{position:absolute;inset:0;padding:26px 56px 10px;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transform:translate3d(150px,0,-240px) rotateY(-12deg) scale(.93);transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1),visibility .5s}
+.sl.pv{transform:translate3d(-150px,0,-240px) rotateY(12deg) scale(.93)}
+.sl.on{opacity:1;visibility:visible;pointer-events:auto;transform:translate3d(0,0,0) rotateY(0) scale(1)}
+.an{opacity:0;transform:translateY(24px);transition:opacity .45s ease,transform .5s cubic-bezier(.16,1,.3,1)}
+.sl.on .an{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.04s}.d2{transition-delay:.1s}.d3{transition-delay:.16s}.d4{transition-delay:.22s}.d5{transition-delay:.28s}
+.tag{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(90deg,rgba(74,222,128,.24),rgba(16,185,129,.08));border:2px solid rgba(74,222,128,.5);color:var(--br);padding:7px 22px;border-radius:50px;font-size:19px;font-weight:800;text-transform:uppercase;letter-spacing:2.2px;margin-bottom:14px;width:fit-content}
+h1{font-size:84px;line-height:1.06;margin-bottom:20px;background:linear-gradient(135deg,#fff 20%,#bbf7d0 60%,#4ade80 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+h2{font-size:52px;margin-bottom:24px;color:#fff;display:flex;align-items:center;gap:16px;border-bottom:2px solid rgba(74,222,128,.28);padding-bottom:10px}
+h2::before{content:"";width:9px;height:44px;background:linear-gradient(180deg,var(--br),#16a34a);border-radius:6px;box-shadow:0 0 16px var(--ac)}
+p{font-size:27px;line-height:1.4;color:#e2e8f0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.g6{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:20px}
+.cd{background:linear-gradient(145deg,rgba(18,52,34,.72),rgba(7,22,14,.86));backdrop-filter:blur(16px);border:2px solid rgba(74,222,128,.35);border-top-color:rgba(187,247,208,.55);border-radius:24px;padding:26px;display:flex;flex-direction:column;box-shadow:0 18px 38px rgba(0,0,0,.5);transition:transform .28s ease,border-color .28s ease}
+.cd:hover{transform:translateY(-4px);border-color:var(--ac)}
+.ch{display:flex;align-items:center;gap:15px;margin-bottom:12px}
+.ic{width:56px;height:56px;border-radius:15px;background:rgba(74,222,128,.18);border:2px solid rgba(74,222,128,.45);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ic svg{width:30px;height:30px;stroke:var(--br);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cd h3{font-size:32px;color:var(--br)}.cd p{font-size:25px;color:#cbd5e1}
+.ex{margin-top:auto;padding-top:12px;font-size:22px;color:var(--ac);font-weight:700;border-top:2px dashed rgba(74,222,128,.3)}
+.fcd{background:linear-gradient(145deg,rgba(18,52,34,.72),rgba(7,22,14,.86));border:2px solid rgba(74,222,128,.35);border-radius:22px;padding:18px 22px;display:flex;align-items:center;gap:20px;box-shadow:0 14px 30px rgba(0,0,0,.45);transition:transform .25s,border-color .25s}
+.fcd:hover{transform:translateY(-4px);border-color:var(--ac)}
+.fcd svg{width:105px;height:130px;flex-shrink:0;overflow:visible}
+.fcd h3{font-size:30px;color:var(--br);margin-bottom:6px}
+.fcd p{font-size:21px;color:#cbd5e1;line-height:1.32;margin-bottom:8px}
+.fcd span{font-size:19px;color:var(--ac);font-weight:700}
+ul.ls{list-style:none;display:flex;flex-direction:column;gap:14px}
+ul.ls li{font-size:25px;line-height:1.36;padding:15px 20px 15px 46px;background:rgba(18,46,31,.62);border:2px solid rgba(74,222,128,.25);border-radius:16px;position:relative}
+ul.ls li::before{content:"";position:absolute;left:18px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--ac);box-shadow:0 0 10px var(--ac)}
+ul.ls strong{color:var(--br)}
+.bx{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(34,197,94,.2),rgba(4,14,9,.85));border:2px solid rgba(74,222,128,.35);border-radius:24px;padding:20px;height:100%;position:relative}
+.sw{transform-origin:110px 330px;animation:sw 4.5s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-2deg)}to{transform:rotate(3deg)}}
+.hf{animation:hf 4.5s ease-in-out infinite alternate}
+@keyframes hf{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-12px) rotate(3deg)}}
+.vs{height:185px;margin-bottom:10px;overflow:visible}
+.vp{stroke-dasharray:340;stroke-dashoffset:340;transition:stroke-dashoffset 1.3s ease}
+.sl.on .vp{stroke-dashoffset:0}.sl.on .vd1{transition-delay:.22s}.sl.on .vd2{transition-delay:.45s}
+.sa{position:relative;width:660px;height:420px;border-radius:20px;overflow:hidden;border:2px solid rgba(74,222,128,.45);background:#03120a;box-shadow:inset 0 0 40px rgba(0,0,0,.75);touch-action:none}
+.sh{position:absolute;bottom:12px;left:14px;background:rgba(3,15,9,.88);border:1px solid rgba(74,222,128,.5);color:var(--br);padding:5px 14px;border-radius:18px;font-size:16px;font-weight:700;pointer-events:none;z-index:20}
+.sa.gr .sh{opacity:.25}
+.ml{position:absolute;inset:0;pointer-events:none;clip-path:circle(85px at 310px 185px);transform-origin:310px 185px}
+#lo{position:absolute;left:310px;top:185px;pointer-events:none;z-index:15;transform:translate(-50%,-50%);filter:drop-shadow(0 14px 20px rgba(0,0,0,.75))}
+.sa.gr #lo{filter:drop-shadow(0 22px 28px rgba(0,0,0,.85)) drop-shadow(0 0 22px rgba(74,222,128,.65))}
+#lh{pointer-events:auto;cursor:grab}.sa.gr #lh{cursor:grabbing}
+@keyframes sr{to{transform:rotate(360deg)}}.scr{transform-origin:0 0;animation:sr 8s linear infinite}
+.ll{list-style:none;display:flex;flex-direction:column;gap:12px}
+.li{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:15px;background:rgba(16,40,27,.65);border:2px solid rgba(74,222,128,.25);font-size:22px;line-height:1.32}
+.nm{width:36px;height:36px;border-radius:50%;background:var(--ac);color:#052e16;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bar{position:fixed;bottom:0;left:0;right:0;height:42px;background:rgba(3,11,7,.88);backdrop-filter:blur(14px);border-top:1px solid rgba(74,222,128,.22);display:flex;align-items:center;justify-content:space-between;padding:0 2.5vw;z-index:50}
+.prg{position:absolute;top:-3px;left:0;width:100%;height:3px;background:rgba(255,255,255,.08)}
+.pf{height:100%;background:linear-gradient(90deg,#16a34a,#4ade80,#bbf7d0);width:0%;transition:width .4s ease}
+.cnt{font-size:14px;font-weight:700;color:var(--mu);display:flex;align-items:center;gap:12px}.cnt span{color:var(--br);font-size:15px}
+.dts{display:flex;gap:6px}.dt{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22);cursor:pointer;transition:all .3s}.dt.on{width:20px;border-radius:8px;background:var(--ac)}
+.nvs{display:flex;gap:8px}.nb{background:rgba(20,50,34,.92);color:#fff;border:1px solid rgba(74,222,128,.45);border-radius:8px;padding:4px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.nb:hover:not(:disabled),.nb.on{background:var(--ac);color:#041f0e}.nb:disabled{opacity:.25;cursor:not-allowed}
+.ctr{text-align:center;align-items:center}.ctr h1{font-size:90px;max-width:1400px}.ctr p{font-size:32px;color:#cbd5e1;max-width:1180px}
+</style>
+</head>
+<body>
+<div class="bg"><div class="aur"></div><div class="grd"></div></div>
+<canvas id="fx"></canvas>
+<div id="sc"><div class="st">
+
+<!-- 1 -->
+<div class="sl ctr on">
+<svg class="an d1 hf" width="135" height="135" viewBox="0 0 100 100" style="margin-bottom:16px;filter:drop-shadow(0 0 24px rgba(74,222,128,.5))">
+<defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#86efac"/><stop offset="55%" stop-color="#22c55e"/><stop offset="100%" stop-color="#14532d"/></linearGradient></defs>
+<path d="M15 85 C15 35, 55 10, 90 10 C90 45, 65 85, 15 85 Z" fill="url(#hg)"/><path d="M15 85 Q50 50 88 12" stroke="#ecfdf5" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M35 65 L32 45 M50 50 L48 28 M65 35 L64 18 M35 65 L55 68 M50 50 L72 52 M65 35 L82 36" stroke="#bbf7d0" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
+<div class="tag an d2">Интерактивный проект по биологии</div>
+<h1 class="an d3">Строение и разнообразие листьев</h1>
+<p class="an d4">Внешнее строение, формы листовых пластинок, простые и сложные листья, жилкование, микроскопия под лупой и видоизменения</p>
+</div>
+
+<!-- 2 -->
+<div class="sl">
+<div class="tag an d1">Введение</div><h2 class="an d1">Главные функции листа</h2>
+<div class="g3">
+<div class="cd an d2"><div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></div><h3>Фотосинтез</h3></div><p>Образование органических веществ (глюкозы) из углекислого газа и воды на свету. Главная «фабрика» питания растения.</p></div>
+<div class="cd an d3"><div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg></div><h3>Газообмен</h3></div><p>Поглощение углекислого газа и выделение кислорода через микроскопические регулируемые поры — устьица.</p></div>
+<div class="cd an d4"><div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div><h3>Транспирация</h3></div><p>Испарение воды с поверхности листа. Защищает растение от перегрева и помогает воде подниматься от корней.</p></div>
+</div>
+</div>
+
+<!-- 3 -->
+<div class="sl">
+<div class="tag an d1">Часть 1 • Морфология</div><h2 class="an d1">Внешнее строение листа</h2>
+<div class="g2">
+<ul class="ls">
+<li class="an d2"><strong>Листовая пластинка</strong> — основная плоская зелёная часть, улавливающая солнечный свет.</li>
+<li class="an d3"><strong>Черешок</strong> — гибкий стебелёк, соединяющий пластинку со стеблем и поворачивающий лист к солнцу.</li>
+<li class="an d4"><strong>Основание</strong> — нижняя часть листа, которой он крепится к узлу стебля.</li>
+<li class="an d5"><strong>Прилистники</strong> — парные защитные выросты у основания. Если черешка нет — лист <em>сидячий</em>.</li>
+</ul>
+<div class="bx an d3">
+<svg width="560" height="420" viewBox="0 0 460 360">
+<defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#14532d"/><stop offset="40%" stop-color="#22c55e"/><stop offset="100%" stop-color="#052e16"/></linearGradient><radialGradient id="lg" cx="35%" cy="35%" r="75%"><stop offset="0%" stop-color="#4ade80"/><stop offset="55%" stop-color="#16a34a"/><stop offset="100%" stop-color="#064e3b"/></radialGradient></defs>
+<rect x="65" y="15" width="24" height="330" rx="12" fill="url(#sg)"/>
+<g class="sw"><path d="M88 245Q140 235 175 190" stroke="url(#sg)" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M88 240C98 202 122 202 118 228C108 240 94 242 88 240Z" fill="#4ade80"/><path d="M175 190C175 85 305 30 395 45C405 135 335 245 175 190Z" fill="url(#lg)" stroke="#86efac" stroke-width="2.5"/><path d="M175 190Q280 125 390 48" stroke="#dcfce7" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M215 164Q235 120 265 95M255 138Q275 95 315 72M295 112Q315 78 352 60" stroke="rgba(220,252,231,.8)" stroke-width="2.2" fill="none"/><path d="M215 164Q255 175 295 172M255 138Q295 148 335 140M295 112Q330 118 365 108" stroke="rgba(220,252,231,.8)" stroke-width="2.2" fill="none"/></g>
+<text x="190" y="28" fill="#fff" font-size="18" font-weight="bold">Листовая пластинка</text><text x="135" y="298" fill="#86efac" font-size="18" font-weight="bold">Черешок</text><text x="108" y="192" fill="#bbf7d0" font-size="17">Прилистник</text><text x="8" y="318" fill="#cbd5e1" font-size="17">Основание</text>
+</svg>
+</div>
+</div>
+</div>
+
+<!-- 4: НОВЫЙ СЛАЙД - РАЗНЫЕ ФОРМЫ ЛИСТОВЫХ ПЛАСТИНОК -->
+<div class="sl">
+<div class="tag an d1">Часть 2 • Разнообразие форм</div><h2>Формы листовых пластинок</h2>
+<div class="g6">
+<div class="fcd an d1">
+<svg viewBox="0 0 100 130"><path d="M50 118V95" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/><path d="M50 95C15 80 15 28 50 12C85 28 85 80 50 95Z" fill="rgba(34,197,94,.28)" stroke="#4ade80" stroke-width="3"/><path d="M50 95V15" stroke="#bbf7d0" stroke-width="2.5"/></svg>
+<div><h3>Овальная</h3><p>Широкая середина и плавно суженные края.</p><span>Яблоня, груша, слива</span></div>
+</div>
+<div class="fcd an d2">
+<svg viewBox="0 0 100 130"><path d="M50 118V95" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/><path d="M50 95C34 75 34 30 50 10C66 30 66 75 50 95Z" fill="rgba(34,197,94,.28)" stroke="#4ade80" stroke-width="3"/><path d="M50 95V12" stroke="#bbf7d0" stroke-width="2.5"/></svg>
+<div><h3>Ланцетная</h3><p>Узкая вытянутая пластинка, заострённая к верхушке.</p><span>Ива, персик, олеандр</span></div>
+</div>
+<div class="fcd an d3">
+<svg viewBox="0 0 100 130"><path d="M50 120V92" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/><path d="M50 92C25 110 8 78 16 54C24 30 42 20 50 10C58 20 76 30 84 54C92 78 75 110 50 92Z" fill="rgba(34,197,94,.28)" stroke="#4ade80" stroke-width="3"/><path d="M50 92V12" stroke="#bbf7d0" stroke-width="2.5"/></svg>
+<div><h3>Сердцевидная</h3><p>С глубокой выемкой у основания, в форме сердца.</p><span>Липа, сирень, фиалка</span></div>
+</div>
+<div class="fcd an d3">
+<svg viewBox="0 0 100 130"><path d="M50 120V95" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/><path d="M50 95L22 92L32 72L12 62L28 45L22 25L40 32L50 10L60 32L78 25L72 45L88 62L68 72L78 92Z" fill="rgba(34,197,94,.28)" stroke="#4ade80" stroke-width="3"/><path d="M50 95V12M50 75L20 62M50 75L80 62M50 55L26 28M50 55L74 28" stroke="#bbf7d0" stroke-width="2"/></svg>
+<div><h3>Пальчато-лопастная</h3><p>Пластинка рассечена на крупные лопасти как пальцы.</p><span>Клён, смородина, хмель</span></div>
+</div>
+<div class="fcd an d4">
+<svg viewBox="0 0 100 130"><path d="M50 120V95" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/><path d="M50 95L16 108L34 65L50 10L66 65L84 108Z" fill="rgba(34,197,94,.28)" stroke="#4ade80" stroke-width="3"/><path d="M50 95V12M50 85L20 104M50 85L80 104" stroke="#bbf7d0" stroke-width="2.2"/></svg>
+<div><h3>Стреловидная</h3><p>Вытянутая верхушка и два острых выступа вниз.</p><span>Стрелолист, щавель</span></div>
+</div>
+<div class="fcd an d5">
+<svg viewBox="0 0 100 130"><path d="M50 118V12" stroke="#4ade80" stroke-width="6" stroke-linecap="round"/><path d="M50 100L22 82M50 88L78 70M50 76L20 58M50 64L80 46M50 52L24 34M50 40L76 22" stroke="#bbf7d0" stroke-width="3.5" stroke-linecap="round"/></svg>
+<div><h3>Игольчатая (хвоя)</h3><p>Тонкие жёсткие иглы, почти не испаряющие воду зимой.</p><span>Сосна, ель, лиственница</span></div>
+</div>
+</div>
+</div>
+
+<!-- 5 -->
+<div class="sl">
+<div class="tag an d1">Часть 3 • Классификация</div><h2 class="an d1">Простые и сложные листья</h2>
+<div class="g2">
+<div class="cd an d2"><div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div><h3>Простой лист</h3></div><p>На одном черешке расположена <strong>только одна</strong> листовая пластинка. Осенью такой лист опадает целиком.</p><div class="ex">Примеры: берёза, дуб, клён, липа, осина, яблоня</div></div>
+<div class="cd an d3"><div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22V8"/><path d="M12 18c-4 0-7-2-7-5 3 0 5 1 7 5Z"/><path d="M12 18c4 0 7-2 7-5-3 0-5 1-7 5Z"/><path d="M12 12c-3.5 0-6-1.8-6-4.5 2.5 0 4.5.9 6 4.5Z"/><path d="M12 12c3.5 0 6-1.8 6-4.5-2.5 0-4.5.9-6 4.5Z"/><path d="M12 8c-2-2-2-4.5 0-6 2 1.5 2 4 0 6Z"/></svg></div><h3>Сложный лист</h3></div><p>На общем черешке находится <strong>несколько листочков</strong>, которые часто опадают по отдельности:</p><ul class="ls" style="margin-top:12px;gap:10px"><li><strong>Тройчатосложный:</strong> 3 листочка (клевер, земляника)</li><li><strong>Пальчатосложный:</strong> веером из одной точки (каштан)</li><li><strong>Перистосложный:</strong> по обе стороны черешка (рябина)</li></ul></div>
+</div>
+</div>
+
+<!-- 6 -->
+<div class="sl">
+<div class="tag an d1">Часть 4 • Проводящая система</div><h2 class="an d1">Типы жилкования листьев</h2>
+<div class="g4">
+<div class="cd an d2" style="align-items:center;text-align:center"><svg class="vs" viewBox="0 0 120 160"><path d="M60 150C10 120 10 40 60 10C110 40 110 120 60 150Z" fill="rgba(34,197,94,.22)" stroke="#4ade80" stroke-width="3"/><line class="vp" x1="60" y1="150" x2="60" y2="15" stroke="#bbf7d0" stroke-width="3.5"/><path class="vp vd1" d="M60 120L28 92M60 95L22 62M60 70L32 40M60 120L92 92M60 95L98 62M60 70L88 40" stroke="#86efac" stroke-width="2.5" fill="none"/></svg><h3>Сетчатое</h3><p>От главных жилок отходят боковые в виде сетки (двудольные).</p><div class="ex">Дуб, клён, берёза</div></div>
+<div class="cd an d3" style="align-items:center;text-align:center"><svg class="vs" viewBox="0 0 120 160"><path d="M60 150C35 120 35 40 60 10C85 40 85 120 60 150Z" fill="rgba(34,197,94,.22)" stroke="#4ade80" stroke-width="3"/><line class="vp vd1" x1="48" y1="138" x2="48" y2="22" stroke="#86efac" stroke-width="2.5"/><line class="vp" x1="60" y1="150" x2="60" y2="10" stroke="#bbf7d0" stroke-width="3"/><line class="vp vd1" x1="72" y1="138" x2="72" y2="22" stroke="#86efac" stroke-width="2.5"/></svg><h3>Параллельное</h3><p>Жилки идут прямо вдоль листа параллельно друг другу (однодольные).</p><div class="ex">Пшеница, кукуруза</div></div>
+<div class="cd an d4" style="align-items:center;text-align:center"><svg class="vs" viewBox="0 0 120 160"><path d="M60 150C15 110 15 50 60 10C105 50 105 110 60 150Z" fill="rgba(34,197,94,.22)" stroke="#4ade80" stroke-width="3"/><path class="vp vd1" d="M60 150Q28 80 60 10" fill="none" stroke="#86efac" stroke-width="2.5"/><line class="vp" x1="60" y1="150" x2="60" y2="10" stroke="#bbf7d0" stroke-width="3"/><path class="vp vd1" d="M60 150Q92 80 60 10" fill="none" stroke="#86efac" stroke-width="2.5"/></svg><h3>Дуговое</h3><p>Жилки изогнуты в виде плавных дуг от основания к верхушке.</p><div class="ex">Ландыш, подорожник</div></div>
+<div class="cd an d5" style="align-items:center;text-align:center"><svg class="vs" viewBox="0 0 120 160"><path d="M60 150L18 58Q60 18 102 58Z" fill="rgba(34,197,94,.22)" stroke="#4ade80" stroke-width="3"/><path class="vp" d="M60 150L60 110" stroke="#bbf7d0" stroke-width="3" fill="none"/><path class="vp vd1" d="M60 110L45 80M60 110L75 80" stroke="#86efac" stroke-width="2.5" fill="none"/><path class="vp vd2" d="M45 80L33 52M45 80L55 52M75 80L65 52M75 80L87 52" stroke="#86efac" stroke-width="2.2" fill="none"/></svg><h3>Вильчатое</h3><p>Древний тип: жилки делятся надвое и не образуют сетки.</p><div class="ex">Гинкго билоба</div></div>
+</div>
+</div>
+
+<!-- 7: ИНТЕРАКТИВНАЯ ЛУПА -->
+<div class="sl">
+<div class="tag an d1">Интерактив • Возьми лупу за ручку и веди по листу</div><h2>Микроскопия внутреннего строения листа</h2>
+<div class="g2">
+<div class="bx an d2"><div class="sa" id="sa">
+<svg width="660" height="420" viewBox="0 0 660 420"><defs><radialGradient id="lb" cx="40%" cy="40%" r="70%"><stop offset="0%" stop-color="#22c55e"/><stop offset="65%" stop-color="#15803d"/><stop offset="100%" stop-color="#052e16"/></radialGradient></defs><path d="M70 340C90 120 320 40 590 70C570 270 360 380 70 340Z" fill="url(#lb)" stroke="#4ade80" stroke-width="3"/><path d="M70 340Q320 210 585 75" stroke="#bbf7d0" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M180 280Q210 180 275 130M280 230Q315 135 385 95M390 175Q420 115 480 85" stroke="rgba(187,247,208,.75)" stroke-width="3" fill="none"/><path d="M180 280Q275 300 355 285M280 230Q375 245 450 220M390 175Q460 185 520 155" stroke="rgba(187,247,208,.75)" stroke-width="3" fill="none"/></svg>
+<div class="ml" id="ml"><svg width="660" height="420" viewBox="0 0 660 420"><rect width="660" height="420" fill="#062817"/><g fill="#bbf7d0" stroke="#052e16" stroke-width="2"><rect x="20" y="30" width="88" height="36" rx="8"/><rect x="110" y="30" width="88" height="36" rx="8"/><rect x="200" y="30" width="88" height="36" rx="8"/><rect x="290" y="30" width="88" height="36" rx="8"/><rect x="380" y="30" width="88" height="36" rx="8"/><rect x="470" y="30" width="88" height="36" rx="8"/><rect x="560" y="30" width="80" height="36" rx="8"/></g><g fill="#16a34a" stroke="#052e16" stroke-width="2.5"><rect x="26" y="70" width="44" height="110" rx="12"/><rect x="74" y="70" width="44" height="110" rx="12"/><rect x="122" y="70" width="44" height="110" rx="12"/><rect x="170" y="70" width="44" height="110" rx="12"/><rect x="218" y="70" width="44" height="110" rx="12"/><rect x="398" y="70" width="44" height="110" rx="12"/><rect x="446" y="70" width="44" height="110" rx="12"/><rect x="494" y="70" width="44" height="110" rx="12"/><rect x="542" y="70" width="44" height="110" rx="12"/><rect x="590" y="70" width="44" height="110" rx="12"/></g><g fill="#4ade80"><circle cx="48" cy="95" r="6"/><circle cx="48" cy="125" r="6"/><circle cx="48" cy="155" r="6"/><circle cx="96" cy="95" r="6"/><circle cx="96" cy="125" r="6"/><circle cx="96" cy="155" r="6"/><circle cx="144" cy="95" r="6"/><circle cx="144" cy="125" r="6"/><circle cx="144" cy="155" r="6"/><circle cx="192" cy="95" r="6"/><circle cx="192" cy="125" r="6"/><circle cx="192" cy="155" r="6"/><circle cx="420" cy="95" r="6"/><circle cx="420" cy="125" r="6"/><circle cx="420" cy="155" r="6"/><circle cx="468" cy="95" r="6"/><circle cx="468" cy="125" r="6"/><circle cx="468" cy="155" r="6"/><circle cx="516" cy="95" r="6"/><circle cx="516" cy="125" r="6"/><circle cx="516" cy="155" r="6"/></g><circle cx="330" cy="165" r="64" fill="#14532d" stroke="#fbbf24" stroke-width="5"/><circle cx="312" cy="148" r="16" fill="#38bdf8" stroke="#0c4a6e" stroke-width="3"/><circle cx="348" cy="150" r="15" fill="#38bdf8" stroke="#0c4a6e" stroke-width="3"/><circle cx="330" cy="186" r="18" fill="#f59e0b" stroke="#78350f" stroke-width="3"/><g fill="#22c55e" stroke="#052e16" stroke-width="2.5"><circle cx="65" cy="235" r="28"/><circle cx="135" cy="255" r="30"/><circle cx="215" cy="238" r="28"/><circle cx="265" cy="288" r="26"/><circle cx="415" cy="245" r="30"/><circle cx="495" cy="260" r="28"/><circle cx="575" cy="238" r="29"/><circle cx="165" cy="315" r="25"/><circle cx="465" cy="315" r="25"/></g><g fill="#bbf7d0" stroke="#052e16" stroke-width="2"><rect x="20" y="354" width="135" height="36" rx="8"/><rect x="158" y="354" width="132" height="36" rx="8"/><rect x="370" y="354" width="132" height="36" rx="8"/><rect x="505" y="354" width="135" height="36" rx="8"/></g><ellipse cx="330" cy="372" rx="34" ry="18" fill="#020805" stroke="#fbbf24" stroke-width="4"/><g font-size="20" font-weight="900" text-anchor="middle"><circle cx="64" cy="48" r="16" fill="#052e16"/><text x="64" y="55" fill="#fff">1</text><circle cx="144" cy="125" r="16" fill="#052e16"/><text x="144" y="132" fill="#fff">2</text><circle cx="330" cy="118" r="16" fill="#052e16"/><text x="330" y="125" fill="#fbbf24">3</text><circle cx="135" cy="255" r="16" fill="#052e16"/><text x="135" y="262" fill="#fff">4</text><circle cx="330" cy="372" r="16" fill="#fbbf24"/><text x="330" y="379" fill="#052e16">5</text></g></svg></div>
+<svg id="lo" width="260" height="260" viewBox="-130 -130 260 260" style="overflow:visible"><defs><linearGradient id="sr" x1="0" y1="0" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff"/><stop offset="30%" stop-color="#cbd5e1"/><stop offset="70%" stop-color="#475569"/><stop offset="100%" stop-color="#1e293b"/></linearGradient><linearGradient id="wg" x1="0" y1="0" x2="0" y2="100%"><stop offset="0%" stop-color="#334155"/><stop offset="50%" stop-color="#0f172a"/><stop offset="100%" stop-color="#020617"/></linearGradient><radialGradient id="gt" cx="35%" cy="35%" r="70%"><stop offset="0%" stop-color="rgba(255,255,255,.22)"/><stop offset="65%" stop-color="rgba(74,222,128,.06)"/><stop offset="100%" stop-color="rgba(34,197,94,.28)"/></radialGradient></defs><g id="lh" transform="rotate(42)"><rect x="75" y="-26" width="120" height="52" rx="20" fill="transparent"/><rect x="78" y="-11" width="18" height="22" rx="4" fill="url(#sr)" stroke="#0f172a" stroke-width="1.5"/><rect x="94" y="-13" width="92" height="26" rx="13" fill="url(#wg)" stroke="#64748b" stroke-width="2"/><line x1="112" y1="-12" x2="112" y2="12" stroke="#4ade80" stroke-width="3"/><line x1="168" y1="-12" x2="168" y2="12" stroke="#4ade80" stroke-width="3"/><path d="M124 -5H156M124 0H156M124 5H156" stroke="rgba(148,163,184,.45)" stroke-width="2" stroke-linecap="round"/></g><circle cx="0" cy="0" r="80" fill="url(#gt)"/><circle class="scr" cx="0" cy="0" r="72" fill="none" stroke="rgba(74,222,128,.55)" stroke-width="1.8" stroke-dasharray="14 8 3 8"/><path d="M-12 0H-5M5 0H12M0 -12V-5M0 5V12" stroke="rgba(187,247,208,.5)" stroke-width="1.5"/><circle cx="0" cy="0" r="81" fill="none" stroke="url(#sr)" stroke-width="11"/><circle cx="0" cy="0" r="86" fill="none" stroke="rgba(74,222,128,.4)" stroke-width="1.5"/><path d="M-54 -34A62 62 0 0 1 -14 -60" stroke="rgba(255,255,255,.75)" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="-48" cy="-22" r="3" fill="rgba(255,255,255,.7)"/></svg>
+<div class="sh">Потяни лупу за ручку • Колёсико — размер</div>
+</div></div>
+<ul class="ll an d3">
+<li class="li"><span class="nm">1</span><div><strong>Верхняя кожица</strong> — прозрачные клетки, защищают лист от высыхания и пропускают свет.</div></li>
+<li class="li"><span class="nm">2</span><div><strong>Столбчатая ткань</strong> — плотные клетки с хлоропластами; здесь идёт главный фотосинтез.</div></li>
+<li class="li"><span class="nm">3</span><div><strong>Жилка (проводящий пучок)</strong> — сосуды проводят воду, ситовидные трубки отводят сахара.</div></li>
+<li class="li"><span class="nm">4</span><div><strong>Губчатая ткань</strong> — рыхлые клетки с межклетниками для циркуляции воздуха.</div></li>
+<li class="li"><span class="nm">5</span><div><strong>Устьица (в нижней кожице)</strong> — микропоры для газообмена и испарения воды.</div></li>
+</ul>
+</div>
+</div>
+
+<!-- 8 -->
+<div class="sl">
+<div class="tag an d1">Часть 5 • Эволюция</div><h2 class="an d1">Видоизменения листьев</h2>
+<div class="g2">
+<div class="cd an d2"><div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M7 7l5 5 5-5M6 13l6 6 6-6"/></svg></div><h3>Колючки</h3></div><p>Снижают испарение влаги в пустынях и защищают растение от травоядных животных (кактус, барбарис, белая акация).</p></div>
+<div class="cd an d3"><div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20c4-4 12-4 12-10a4 4 0 0 0-8 0c0 4 6 6 12 2"/></svg></div><h3>Усики</h3></div><p>Позволяют слабым лазающим стеблям цепляться за опору и тянуться вверх к солнечному свету (горох, чина).</p></div>
+<div class="cd an d4"><div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21c-5 0-9-4-9-9 4 0 7 2 9 5 2-3 5-5 9-5 0 5-4 9-9 9Z"/><path d="M7 9l2 3m3-4v4m5-3l-2 3"/></svg></div><h3>Ловчие аппараты</h3></div><p>У растений на бедных болотных почвах листья превратились в ловушки для насекомых ради азота (росянка, венерина мухоловка).</p></div>
+<div class="cd an d5"><div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c-4 4-6 8-6 12a6 6 0 0 0 12 0c0-4-2-8-6-12Z"/><path d="M12 3v18"/></svg></div><h3>Сочные чешуи</h3></div><p>Толстые мясистые листья, накапливающие запас воды и питательных веществ (луковицы репчатого лука, листья алоэ).</p></div>
+</div>
+</div>
+
+<!-- 9 -->
+<div class="sl ctr">
+<div class="tag an d1">Заключение</div><h1 class="an d2">Итоги проекта</h1>
+<p class="an d3" style="margin-bottom:34px">Строение листа идеально приспособлено для фотосинтеза и дыхания. Разнообразие форм, клеточного строения и типов жилкования позволяет растениям выживать в любых природных зонах.</p>
+<div class="tag an d4" style="font-size:28px;padding:14px 42px;background:rgba(74,222,128,.28)">Спасибо за внимание!</div>
+</div>
+
+</div></div>
+<div class="bar"><div class="prg"><div class="pf" id="pf"></div></div><div class="cnt"><div><span id="cn">1</span> / <span id="tn">9</span></div><div class="dts" id="dts"></div></div><div class="nvs"><button class="nb" id="pb" onclick="st(-1)">←</button><button class="nb" id="nb" onclick="st(1)">→</button><button class="nb" id="fb" onclick="tfs()" title="На весь экран (F)">⛶</button></div></div>
+<script>
+const sc=document.getElementById('sc'),br=document.querySelector('.bar');let cs=1;
+function fit(){const bh=br.offsetHeight||42,aw=innerWidth,ah=innerHeight-bh;cs=Math.min(aw/1600,ah/850);sc.style.top=(ah/2)+'px';sc.style.transform=`translate(-50%,-50%) scale(${cs})`}
+addEventListener('resize',fit);document.addEventListener('fullscreenchange',()=>{fit();ufs()});fit();
+const sa=document.getElementById('sa'),ml=document.getElementById('ml'),lo=document.getElementById('lo'),lh=document.getElementById('lh');
+let dr=0,lx=310,ly=185,gx=0,gy=0,lr=85;
+function rl(){lo.style.left=lx+'px';lo.style.top=ly+'px';lo.style.transform=`translate(-50%,-50%) scale(${lr/80})`;ml.style.clipPath=`circle(${lr}px at ${lx}px ${ly}px)`;ml.style.transformOrigin=`${lx}px ${ly}px`;ml.style.transform='scale(1.22)'}
+lh.addEventListener('pointerdown',e=>{e.stopPropagation();dr=1;sa.classList.add('gr');lh.setPointerCapture(e.pointerId);const r=sa.getBoundingClientRect();gx=(e.clientX-r.left)/cs-lx;gy=(e.clientY-r.top)/cs-ly});
+addEventListener('pointermove',e=>{if(!dr)return;const r=sa.getBoundingClientRect();lx=Math.max(40,Math.min(580,(e.clientX-r.left)/cs-gx));ly=Math.max(40,Math.min(360,(e.clientY-r.top)/cs-gy));rl()});
+function rel(){if(!dr)return;dr=0;sa.classList.remove('gr')}
+addEventListener('pointerup',rel);addEventListener('pointercancel',rel);
+sa.addEventListener('wheel',e=>{e.preventDefault();lr=Math.max(55,Math.min(165,lr-Math.sign(e.deltaY)*12));rl()},{passive:false});rl();
+const sls=document.querySelectorAll('.sl'),pf=document.getElementById('pf'),cn=document.getElementById('cn'),tn=document.getElementById('tn'),pb=document.getElementById('pb'),nb=document.getElementById('nb'),fb=document.getElementById('fb'),db=document.getElementById('dts');
+let cur=0;tn.textContent=sls.length;
+sls.forEach((_,i)=>{const d=document.createElement('div');d.className='dt'+(i===0?' on':'');d.onclick=()=>{cur=i;up()};db.appendChild(d)});
+const dts=document.querySelectorAll('.dt');
+function up(){sls.forEach((s,i)=>{s.classList.remove('on','pv');if(i===cur)s.classList.add('on');else if(i<cur)s.classList.add('pv')});dts.forEach((d,i)=>d.classList.toggle('on',i===cur));pf.style.width=((cur+1)/sls.length*100)+'%';cn.textContent=cur+1;pb.disabled=cur===0;nb.disabled=cur===sls.length-1}
+function st(d){const n=cur+d;if(n>=0&&n<sls.length){cur=n;up()}}
+function ufs(){const on=!!(document.fullscreenElement||document.webkitFullscreenElement);fb.classList.toggle('on',on);fb.textContent=on?'✕':'⛶'}
+function tfs(){const el=document.documentElement;if(!document.fullscreenElement&&!document.webkitFullscreenElement){el.requestFullscreen?el.requestFullscreen().catch(()=>{}):el.webkitRequestFullscreen&&el.webkitRequestFullscreen()}else{document.exitFullscreen?document.exitFullscreen().catch(()=>{}):document.webkitExitFullscreen&&document.webkitExitFullscreen()}}
+addEventListener('keydown',e=>{if(['ArrowRight',' ','Enter','PageDown'].includes(e.key)){e.preventDefault();st(1)}else if(['ArrowLeft','Backspace','PageUp'].includes(e.key)){e.preventDefault();st(-1)}else if(e.key.toLowerCase()==='f')tfs()});
+let sx=null;addEventListener('touchstart',e=>{if(!e.target.closest('#sa'))sx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)st(dx<0?1:-1);sx=null},{passive:true});up();
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let cw,ch;
+function rc(){cw=cv.width=innerWidth;ch=cv.height=innerHeight}addEventListener('resize',rc);rc();
+const pts=Array.from({length:42},()=>({x:Math.random()*cw,y:Math.random()*ch,r:Math.random()*3+1.2,vy:-(Math.random()*.5+.15),vx:(Math.random()-.5)*.35,p:Math.random()*Math.PI*2,s:Math.random()*.03+.015,g:Math.random()>.78}));
+function an(){cx.clearRect(0,0,cw,ch);for(const p of pts){p.p+=p.s;p.x+=p.vx+Math.sin(p.p)*.25;p.y+=p.vy;if(p.y<-15){p.y=ch+15;p.x=Math.random()*cw}cx.globalAlpha=.2+(Math.sin(p.p)+1)*.22;const g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*2.5);g.addColorStop(0,p.g?'#fde047':'#bbf7d0');g.addColorStop(1,'transparent');cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r*2.5,0,Math.PI*2);cx.fill()}requestAnimationFrame(an)}an();
+</script>
+</body>
+</html>
